@@ -1,11 +1,11 @@
 import React, { Component } from "react";
 
-export default class navbar extends Component {
+export default class Navbar extends Component {
   render() {
     return (
-      <nav class="navbar bg-body-tertiary">
-        <div class="container-fluid">
-          <span class="navbar-brand mb-0 h1">Navbar</span>
+      <nav className="navbar bg-body-tertiary">
+        <div className="container-fluid">
+          <span className="navbar-brand mb-0 h1">Live News</span>
         </div>
       </nav>
     );
