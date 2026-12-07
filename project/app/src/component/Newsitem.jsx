@@ -6,10 +6,10 @@ export default class Newsitem extends Component {
     return (
       <div className="container mt-4">
           <div className="card">
-            <img src="{url}" alt="no image found" className='card-mg-top' />
+            <img src={url} alt="not found" className='card-img-top' />
             <div className="card-body">
               <span
-                   className='badge round-pill bg-denger text-light'
+                   className='badge rounded-pill bg-danger text-light'
                     style={{
                       display:"flex",
                       position:"absolute",
@@ -22,7 +22,7 @@ export default class Newsitem extends Component {
               <p>By: {author?author:"anonymous"}</p>
               <hr />
               <p>Published At :{date}</p>
-              <a href="" className="btn btn-denger"> read more</a>
+              <a href={linkurl} className="btn btn-danger"> read more</a>
             </div>
 
           </div>

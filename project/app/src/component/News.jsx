@@ -1,17 +1,34 @@
 import React, { Component } from 'react'
-
+import Newsitem from './Newsitem'
 export default class News extends Component {
 
-articles={}
+articles=[]
+
 
 
 constructor(props){
 super()
 console.log('i am constructor')
 this.state={
-  articles=this.articles
+  articles: this.articles,
 }
 }
+
+async componentDidMount(){
+  let url='"https://api.freenewsapi.io/v1/news?language=en&country=us" -H "x-api-key:996c18582dee0f93227939d22b725f05087b1fab9756a1c6f430bb6882decc56"'
+  let data=await fetch(url)
+  let parsedData=await data.json(); 
+
+  this.setstate=({
+  articles: parsedData.articles,
+});
+}
+
+
+
+
+
+
   render() {
     return (
       <>
@@ -25,10 +42,10 @@ this.state={
             <Newsitem 
             title ={element.title}
             description={element.description}
-            url={element.utlToImage}
+            url={element.urlToImage}
             linkurl={element.url}            
             author={element.author}
-            date={element.publisedAt}
+            date={element.publishedAt}
             source={element.source.name}
             />
 
