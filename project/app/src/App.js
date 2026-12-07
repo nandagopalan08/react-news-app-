@@ -1,9 +1,9 @@
-import Navbar from "./component/Navbar";
+import Navbars from "./component/Navbars";
 
 function App() {
   return (
     <>
-      <Navbar />
+      <Navbars />
     </>
   );
 }

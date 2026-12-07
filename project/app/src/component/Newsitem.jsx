@@ -1,0 +1,34 @@
+import React, { Component } from 'react'
+
+export default class Newsitem extends Component {
+  render() {
+    let {title,description,url,linkurl,author,date,source}=this.props;
+    return (
+      <div className="container mt-4">
+          <div className="card">
+            <img src="{url}" alt="no image found" className='card-mg-top' />
+            <div className="card-body">
+              <span
+                   className='badge round-pill bg-denger text-light'
+                    style={{
+                      display:"flex",
+                      position:"absolute",
+                      top:"0px",
+                      right:"0px",
+                      justifyContent:"flex-end",
+              }}>{source} </span>
+              <h5 className="card-title text-success">{title.split("",50)}...</h5>
+              <p className="card-text">{description?description.split("",200):"no description"}</p>
+              <p>By: {author?author:"anonymous"}</p>
+              <hr />
+              <p>Published At :{date}</p>
+              <a href="" className="btn btn-denger"> read more</a>
+            </div>
+
+          </div>
+
+
+      </div>
+    )
+  }
+}
