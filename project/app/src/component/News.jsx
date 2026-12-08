@@ -26,7 +26,7 @@ export default class News extends Component {
   }
 
   async componentDidMount() {
-    let url = `https://api.freenewsapi.io/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page}&pageSize=${this.props.pageSize}`;
     this.setState({
       loading: true,
     });
@@ -36,7 +36,7 @@ export default class News extends Component {
     let parsedData = await Data.json();
     console.log(parsedData);
     this.setState({
-      articles: parsedData.articles || [],
+      articles: parsedData.data || [],
       totalResults:parsedData.totalResults,
       loading: false,
     });
@@ -46,7 +46,7 @@ export default class News extends Component {
     this.setState({
       loading: true,
     });
-    let url = `https://api.freenewsapi.io/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
+    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
     let Data = await fetch(url, {
       headers: { "x-api-key": process.env.REACT_APP_NEWS_API_KEY },
     });
@@ -54,7 +54,7 @@ export default class News extends Component {
    console.log(parsedData);
     this.setState({
       page: this.state.page + 1,
-      articles: parsedData.articles || [],
+      articles: parsedData.data || [],
       loading: false,
     });
   };
@@ -63,7 +63,7 @@ export default class News extends Component {
     this.setState({
       loading: true,
     });
-    let url = `https://api.freenewsapi.io/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
+    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
     let Data = await fetch(url, {
       headers: { "x-api-key": process.env.REACT_APP_NEWS_API_KEY },
     });
@@ -71,7 +71,7 @@ export default class News extends Component {
     console.log(parsedData);
     this.setState({
       page: this.state.page - 1,
-      articles: parsedData.articles || [],
+      articles: parsedData.data || [],
       loading: false,
       });
     }
@@ -114,7 +114,7 @@ export default class News extends Component {
               className="btn btn-danger"
               type="button"
               onClick={this.handleNext}
-              disabled={this.state.page <= 1}
+              disabled={this.state.articles.length < this.props.pageSize}
             >
               Next &raquo;
             </button>
