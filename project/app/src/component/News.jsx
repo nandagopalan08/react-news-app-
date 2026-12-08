@@ -1,10 +1,8 @@
 import React, { Component } from "react";
 import Newsitem from "./Newsitem";
 import PropTypes from "prop-types";
-import Spinner from "./Spinner";
+import Spinner from "./spinner";
 export default class News extends Component {
-  articles = [];
-
   static defaultProps = {
     country: "in",
     pageSize: 12,
@@ -29,11 +27,9 @@ export default class News extends Component {
 
   async componentDidMount() {
     let url = `https://api.freenewsapi.io/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&offset=0&page=${this.state.page}&pageSize=${this.props.pageSize}`;
-    {
-      this.setState({
-        loading:true,
-      })
-      }
+    this.setState({
+      loading: true,
+    });
     let Data = await fetch(url, {
       headers: { "x-api-key": process.env.REACT_APP_NEWS_API_KEY },
     });
@@ -47,17 +43,15 @@ export default class News extends Component {
   }
 
   handleNext = async () => {
-    {
-      this.setState({
-        loading:true,
-      })
-      }
-    let url = `https://api.freenewsapi.io/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&offset=0&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    this.setState({
+      loading: true,
+    });
+    let url = `https://api.freenewsapi.io/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&offset=0&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
     let Data = await fetch(url, {
       headers: { "x-api-key": process.env.REACT_APP_NEWS_API_KEY },
     });
     let parsedData = await Data.json();
-    console.log(parsedData);
+    let num =console.log(parsedData);
     this.setState({
       page: this.state.page + 1,
       articles: parsedData.articles || [],
@@ -71,7 +65,7 @@ export default class News extends Component {
         loading:true,
       })
       }
-    let url = `https://api.freenewsapi.io/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&offset=0&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    let url = `https://api.freenewsapi.io/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&offset=0&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
     let Data = await fetch(url, {
       headers: { "x-api-key": process.env.REACT_APP_NEWS_API_KEY },
     });
@@ -87,8 +81,8 @@ export default class News extends Component {
   render() {
     return (
       <>
-        <h1 className="text-centre text-danger">Live news</h1>
-
+        <h1 className="text-center text-danger">Live news</h1>
+        <h1 className="text-center text-danger">num</h1>
         {this.state.loading && <Spinner />}
 
         <div className="container m-3">
@@ -109,22 +103,22 @@ export default class News extends Component {
               );
             })}
           </div>
-          <div classname="d-grid gap-2 d-md-flex justify-content-md-end">
+          <div className="d-grid gap-2 d-md-flex justify-content-md-end">
             <button
-              classname="btn btn-danger me-md-2"
+              className="btn btn-danger me-md-2"
               type="button"
               onClick={this.handlePrev}
               d
               disabled={this.state.page <= 1}
             >
-              &raquo;prev
+              &laquo; Prev
             </button>
             <button
-              classname="btn btn-danger"
+              className="btn btn-danger"
               type="button"
               onClick={this.handleNext}
             >
-              Next&raquo;
+              Next &raquo;
             </button>
           </div>
           <br />

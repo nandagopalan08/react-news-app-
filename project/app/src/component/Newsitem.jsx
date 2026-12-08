@@ -17,7 +17,7 @@ export default class Newsitem extends Component {
                       right:"0px",
                       justifyContent:"flex-end",
               }}>{source} </span>
-              <h5 className="card-title text-success">{title.split("",50)}...</h5>
+              <h5 className="card-title text-success">{title ? title.slice(0, 50) : ""}...</h5>
               <p className="card-text">{description?description.split("",200):"no description"}</p>
               <p>By: {author?author:"anonymous"}</p>
               <hr />
