@@ -88,13 +88,14 @@ export default class News extends Component {
               return (
                 <div className="col-md-3" key={element.url}>
                   <Newsitem
+                    key={element.uuid}
                     title={element.title}
                     description={element.description}
                     url={element.urlToImage}
                     linkurl={element.url}
                     author={element.author}
-                    date={element.publishedAt}
-                    source={element.source.name}
+                    date={element.published_at}
+                    source={element.publisher}
                   />
                 </div>
               );
@@ -105,7 +106,6 @@ export default class News extends Component {
               className="btn btn-danger me-md-2"
               type="button"
               onClick={this.handlePrev}
-              d
               disabled={this.state.page <= 1}
             >
               &laquo; Prev
