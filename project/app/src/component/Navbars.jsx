@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 
-const topics = ["general", "business", "technology", "sports", "science", "health", "entertainment"];
+const topics = ["world", "business", "technology", "sports", "science", "health", "entertainment"];
 const countries = [
   { code: "in", name: "India" },
   { code: "us", name: "USA" },

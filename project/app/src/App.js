@@ -3,7 +3,7 @@ import Navbars from "./component/Navbars";
 import News from "./component/News";
 
 export default class App extends Component {
-  state = { topic: "general", country: "in" };
+  state = { topic: "world", country: "in" };
 
   setTopic = (topic) => this.setState({ topic });
   setCountry = (country) => this.setState({ country });

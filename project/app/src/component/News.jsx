@@ -6,7 +6,7 @@ export default class News extends Component {
   static defaultProps = {
     country: "in",
     pageSize: 12,
-    topic: "general",
+    topic: "world",
   };
 
   static propTypes = {
@@ -86,7 +86,7 @@ export default class News extends Component {
           <div className="row">
             {this.state.articles.map((element) => {
               return (
-                <div className="col-md-3" key={element.url}>
+                <div className="col-md-3" key={element.uuid}>
                   <Newsitem
                     title={element.title}
                     description={element.description}
