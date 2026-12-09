@@ -6,7 +6,7 @@ export default class Newsitem extends Component {
     return (
       <div className="container mt-4">
           <div className="card">
-            <img src={url} alt="not found" className='card-img-top' />
+            <img src={url || "https://picsum.photos/seed/news/600/360"} alt="not found" className="card-img-top" />
             <div className="card-body">
               <span
                    className='badge rounded-pill bg-danger text-light'

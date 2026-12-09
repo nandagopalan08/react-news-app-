@@ -5,7 +5,7 @@ import Spinner from "./Spinner";
 export default class News extends Component {
   static defaultProps = {
     country: "in",
-    pageSize: 12,
+    pageSize: 10,
     topic: "world",
   };
 
@@ -26,7 +26,7 @@ export default class News extends Component {
   }
 
   async componentDidMount() {
-    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&offset=${(this.state.page - 1) * this.props.pageSize}&order_by=recent&page=${this.state.page}&pageSize=${this.props.pageSize}`;
     this.setState({
       loading: true,
     });
@@ -35,9 +35,11 @@ export default class News extends Component {
     });
     let parsedData = await Data.json();
     console.log(parsedData);
+    console.log(parsedData.data && parsedData.data[0]);
     this.setState({
       articles: parsedData.data || [],
-      totalResults:parsedData.totalResults,
+      hasMore: parsedData.meta ? parsedData.meta.has_more : false,
+      totalResults: parsedData.totalResults,
       loading: false,
     });
   }
@@ -46,15 +48,16 @@ export default class News extends Component {
     this.setState({
       loading: true,
     });
-    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
+    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&offset=${this.state.page * this.props.pageSize}&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
     let Data = await fetch(url, {
       headers: { "x-api-key": process.env.REACT_APP_NEWS_API_KEY },
     });
     let parsedData = await Data.json();
-   console.log(parsedData);
+    console.log(parsedData);
     this.setState({
       page: this.state.page + 1,
       articles: parsedData.data || [],
+      hasMore: parsedData.meta ? parsedData.meta.has_more : false,
       loading: false,
     });
   };
@@ -63,7 +66,7 @@ export default class News extends Component {
     this.setState({
       loading: true,
     });
-    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
+    let url = `/v1/news?language=en&country=${this.props.country}&topic=${this.props.topic}&order_by=recent&offset=${(this.state.page - 2) * this.props.pageSize}&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
     let Data = await fetch(url, {
       headers: { "x-api-key": process.env.REACT_APP_NEWS_API_KEY },
     });
@@ -72,9 +75,10 @@ export default class News extends Component {
     this.setState({
       page: this.state.page - 1,
       articles: parsedData.data || [],
+      hasMore: parsedData.meta ? parsedData.meta.has_more : false,
       loading: false,
-      });
-    }
+    });
+  };
 
   render() {
     return (
@@ -90,11 +94,17 @@ export default class News extends Component {
                   <Newsitem
                     title={element.title}
                     description={element.description}
-                    url={element.urlToImage}
-                    linkurl={element.url}
+                    url={
+                      element.thumbnail || element.image || element.urlToImage
+                    }
+                    linkurl={element.url || element.link}
+                    source={
+                      typeof element.publisher === "object"
+                        ? element.publisher?.name
+                        : element.publisher
+                    }
                     author={element.author}
                     date={element.published_at}
-                    source={element.publisher}
                   />
                 </div>
               );
