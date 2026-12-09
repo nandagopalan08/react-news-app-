@@ -93,6 +93,7 @@ export default class News extends Component {
                 <div className="col-md-3" key={element.uuid}>
                   <Newsitem
                     title={element.title}
+                    uuid={element.uuid}
                     description={element.description}
                     url={
                       element.thumbnail || element.image || element.urlToImage
@@ -123,7 +124,7 @@ export default class News extends Component {
               className="btn btn-danger"
               type="button"
               onClick={this.handleNext}
-              disabled={this.state.articles.length < this.props.pageSize}
+             disabled={!this.state.hasMore}
             >
               Next &raquo;
             </button>
