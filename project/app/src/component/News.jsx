@@ -88,7 +88,6 @@ export default class News extends Component {
               return (
                 <div className="col-md-3" key={element.url}>
                   <Newsitem
-                    key={element.uuid}
                     title={element.title}
                     description={element.description}
                     url={element.urlToImage}
